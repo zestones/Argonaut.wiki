@@ -93,7 +93,6 @@ graph LR
 During the Syntax Analysis phase, the parser constructs the AST by following the grammar rules and checks for syntax errors. But it also checks for semantic errors, such as type mismatches, undeclared variables, and other issues that cannot be detected during lexical analysis.
 
 > [!NOTE]\
-> For more details on how the Symbol Tables are managed and stored, refer to the [Symbol Tables](https://github.com/El-Khey/compilateur/wiki/Symbol-Table) documentation.\
 > For more details on how the AST is constructed, refer to the [Abstract Syntax Tree](https://github.com/El-Khey/compilateur/wiki/Abstract-Syntax-Tree) documentation.
 
 ### Semantic Analysis

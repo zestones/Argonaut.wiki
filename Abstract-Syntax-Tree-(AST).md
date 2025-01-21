@@ -6,7 +6,7 @@ The Abstract Syntax Tree (AST) is a pivotal data structure in the Argonaut Compi
 
 The AST is a hierarchical tree structure where each node represents a construct occurring in the source code, such as a variable declaration, a function call, or an operator. It provides a higher-level abstraction than the raw token stream produced by the lexical analysis.
 
-### Components of the AST
+### Core Components
 
 1. **Nodes:** Each node in the AST corresponds to a syntactic construct.
 2. **Node Types:** Each node has a specific type (e.g., `A_VARIABLE_DECLARATION`, `A_FUNCTION_CALL`) indicating its role.
@@ -23,7 +23,7 @@ Each node in the AST is defined as follows:
 
 ```c
 typedef struct Node {
-    struct Node* child;            // Pointer to the leftmost child
+    struct Node* child;            // Pointer to the left child
     struct Node* sibling;          // Pointer to the right sibling
     
     NodeType type;                 // Node type (operator, variable, literal, etc.)
@@ -34,18 +34,128 @@ typedef struct Node {
 
 ### Node Types
 
-Node types are enumerated to represent different syntactic constructs. Examples include:
+We defined a **flexible mechanism** for managing and enumerating **node types** in a syntax tree, commonly used in compilers or interpreters. Here's a breakdown of its functionality:
+
+---
+
+### **1. Defining Node Types with Macros**
+
+The `FOREACH_NODE_TYPE` macro lists all node types. Each node type represents a specific construct in a programming language (e.g., literals, operations, control flow, declarations).
+
+Example:
+
+```c
+NODE(A_INTEGER_LITERAL) 
+NODE(A_ADD_OP)
+NODE(A_IF)
+```
+
+This single macro acts as a central repository for all node types, avoiding repetitive definitions and making it easy to add or modify types.
+
+---
+
+### **2. Generating Enum Values**
+
+The `FOREACH_NODE_TYPE` macro is used to generate the values of the `NodeType` enum:
+
+```c
+#define GENERATE_ENUM(ENUM) ENUM,
+typedef enum {
+    FOREACH_NODE_TYPE(GENERATE_ENUM)
+} NodeType;
+```
+
+This translates to:
 
 ```c
 typedef enum {
     A_INTEGER_LITERAL,
-    A_VARIABLE_DECLARATION,
-    A_FUNCTION_CALL,
-    // ... Other node types
+    A_FLOAT_LITERAL,
+    A_BOOLEAN_LITERAL,
+    ...
 } NodeType;
 ```
 
-The `NodeTypeStrings` array provides string representations of these types for debugging and visualization.
+The benefit:
+
+- Adding or removing a node type requires editing only the `FOREACH_NODE_TYPE` macro.
+- No need to manually update the `NodeType` enum.
+
+---
+
+### **3. Generating String Representations**
+
+The `NodeTypeStrings` array is generated using another macro:
+
+```c
+#define GENERATE_STRING(STRING) #STRING,
+static const char *NodeTypeStrings[] = {
+    FOREACH_NODE_TYPE(GENERATE_STRING)
+};
+```
+
+This converts node types like `A_INTEGER_LITERAL` into readable strings (`"A_INTEGER_LITERAL"`) for debugging or visualization.
+
+Example:
+```c
+NodeTypeStrings[A_INTEGER_LITERAL] == "A_INTEGER_LITERAL"
+```
+
+---
+
+### **4. Utility Functions for Operators**
+
+#### **4.1. Converting `NodeType` to Operator Characters**
+
+The `node_type_to_operator_char` function maps arithmetic operator node types to their corresponding characters:
+
+```c
+switch (type) {
+    case A_ADD_OP: return '+';
+    case A_SUB_OP: return '-';
+    case A_MUL_OP: return '*';
+    ...
+}
+```
+
+Example Usage:
+
+- For `A_ADD_OP`, it returns `'+'`.
+
+#### **4.2. Converting `NodeType` to Comparison Operators**
+
+The `node_type_to_comparison_operator` function maps comparison operators to their string representations:
+
+```c
+switch (type) {
+    case A_EQUAL_OP: return "==";
+    case A_NOT_EQUAL_OP: return "!=";
+    ...
+}
+```
+
+Example Usage:
+
+- For `A_LESS_THAN_OP`, it returns `"<"`.
+
+---
+
+### **5. Benefits of this Design**
+
+1. **Centralized Definition**:
+   - All node types are defined in one place (`FOREACH_NODE_TYPE`).
+   - Simplifies addition or modification of node types.
+
+2. **Avoids Redundancy**:
+   - Enum values and string representations are generated automatically.
+   - Reduces boilerplate code and potential errors.
+
+3. **Debugging and Visualization**:
+   - `NodeTypeStrings` provides human-readable representations of nodes.
+
+4. **Extensibility**:
+   - Adding new node types requires only updating the `FOREACH_NODE_TYPE` macro.
+   - Other parts (e.g., enums, strings) adapt automatically.
 
 ---
 
@@ -154,22 +264,6 @@ void add_chain(Node* parent, Node* nodes[], int count) {
 
 The AST is built during parsing using the rules defined in the `grammar.y` file. For example:
 
-### Example: Program Construction
-
-```c
-program: declaration_list statement_list {
-            $$ = construct_node_default(A_PROGRAM);
-
-            add_child($$, $1);
-            add_sibling($1, $2);
-
-            update_region_ast(peek_region(), $$);
-        }
-;
-```
-
-This rule creates an `A_PROGRAM` node, adds the declaration list as its child, and the statement list as its sibling.
-
 ### Example: Variable Declaration
 
 ```c
@@ -185,53 +279,3 @@ This rule:
 1. Starts the variable declaration process.
 2. Creates an `A_VARIABLE_DECLARATION` node with the identifier and type indices.
 3. Links the node appropriately in the AST.
-
----
-
-## AST Traversal and Visualization
-
-### Traversal
-
-Traversal functions allow you to explore or modify the AST:
-
-```c
-void traverse_ast(Node* root, void (*visit)(Node*)) {
-    if (!root) return;
-    visit(root);
-    traverse_ast(root->child, visit);
-    traverse_ast(root->sibling, visit);
-}
-```
-
-### Visualization
-
-The `format_ast` function generates a human-readable string:
-
-```c
-char* format_ast(Node* node);
-```
-
-To print the AST:
-
-```c
-void fprintf_ast(FILE* out, AST ast);
-```
-
----
-
-## Memory Management
-
-The AST must be freed after use to prevent memory leaks:
-
-```c
-void free_ast(AST ast);
-```
-
-This function recursively frees all nodes.
-
----
-
-## Conclusion
-
-The AST is a core component of the Argonaut Compiler, enabling semantic analysis and code generation. By providing flexible node construction, efficient memory management, and integration with parsing, it serves as the backbone for transforming source code into executable forms.
-
