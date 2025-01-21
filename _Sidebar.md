@@ -1,12 +1,12 @@
 # Argonaut Compiler Wiki
 
 ## 🏠 Introduction
-- [Home](Home.md)
+- [Home](https://github.com/zestones/Argonaut/wiki)
 - [The Argonaut Compiler](The-Argonaut-Compiler.md)
 
 ## 🛠️ Compiler Components
-- [Abstract Syntax Tree (AST)](Abstract-Syntax-Tree-(AST)-in-the-Argonaut-Compiler.md)
-- [Symbol Tables](Symbol-Tables.md)
+- [Abstract Syntax Tree (AST)](https://github.com/zestones/Argonaut/wiki/Abstract-Syntax-Tree-(AST)-in-the-Argonaut-Compiler)
+- [Symbol Tables](https://github.com/zestones/Argonaut/wiki/Symbol-Tables)
 
 ## 📖 Additional Resources
 _(Add more pages as needed here)_
