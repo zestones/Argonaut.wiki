@@ -1,4 +1,4 @@
-# Abstract Syntax Tree (AST) in the Argonaut Compiler
+# Abstract Syntax Tree (AST)
 
 The Abstract Syntax Tree (AST) is a pivotal data structure in the Argonaut Compiler, representing the syntactic and semantic structure of a source program. It is constructed during the parsing phase and is subsequently used for semantic analysis and code generation. Below, we provide a comprehensive guide on how the AST is constructed and managed in the Argonaut Compiler.
 
