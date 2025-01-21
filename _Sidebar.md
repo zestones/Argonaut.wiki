@@ -1,4 +1,4 @@
-# Argonaut Compiler Wiki
+# Argonaut Wiki
 
 ## 🏠 Introduction
 - [Home](https://github.com/zestones/Argonaut/wiki)
