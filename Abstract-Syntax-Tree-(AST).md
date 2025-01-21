@@ -104,25 +104,6 @@ NodeTypeStrings[A_INTEGER_LITERAL] == "A_INTEGER_LITERAL"
 
 ---
 
-#### **5. Benefits of this Design**
-
-1. **Centralized Definition**:
-   - All node types are defined in one place (`FOREACH_NODE_TYPE`).
-   - Simplifies addition or modification of node types.
-
-2. **Avoids Redundancy**:
-   - Enum values and string representations are generated automatically.
-   - Reduces boilerplate code and potential errors.
-
-3. **Debugging and Visualization**:
-   - `NodeTypeStrings` provides human-readable representations of nodes.
-
-4. **Extensibility**:
-   - Adding new node types requires only updating the `FOREACH_NODE_TYPE` macro.
-   - Other parts (e.g., enums, strings) adapt automatically.
-
----
-
 ## AST Construction Process
 
 The construction of the AST is an essential part of the compilation process. It starts during the parsing phase, where the source code is analyzed according to the grammar rules of the language. The primary goal is to transform the linear sequence of tokens (produced during lexical analysis) into a hierarchical structure (the AST) that captures both the syntax and semantics of the program.
@@ -258,7 +239,7 @@ void append_sibling(Node* node, Node* sibling);
 
 ### Subtree Construction
 
-Complex constructs often require constructing subtrees before integrating them into the larger AST (e.g. the ```function_declaration``` 
+Complex constructs often require constructing subtrees before integrating them into the larger AST (e.g. the ```function_declaration```
 and ```procedure_declaration``` rules). The subtree construction process ensures that even deeply nested constructs are represented correctly and efficiently.
 
 Subtrees can be constructed by chaining nodes using `add_chain`. For example:
