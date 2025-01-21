@@ -97,6 +97,7 @@ static const char *NodeTypeStrings[] = {
 This converts node types like `A_INTEGER_LITERAL` into readable strings (`"A_INTEGER_LITERAL"`) for debugging or visualization.
 
 Example:
+
 ```c
 NodeTypeStrings[A_INTEGER_LITERAL] == "A_INTEGER_LITERAL"
 ```
@@ -117,26 +118,6 @@ switch (type) {
     ...
 }
 ```
-
-Example Usage:
-
-- For `A_ADD_OP`, it returns `'+'`.
-
-#### **4.2. Converting `NodeType` to Comparison Operators**
-
-The `node_type_to_comparison_operator` function maps comparison operators to their string representations:
-
-```c
-switch (type) {
-    case A_EQUAL_OP: return "==";
-    case A_NOT_EQUAL_OP: return "!=";
-    ...
-}
-```
-
-Example Usage:
-
-- For `A_LESS_THAN_OP`, it returns `"<"`.
 
 ---
 
