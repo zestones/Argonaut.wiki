@@ -135,7 +135,7 @@ This structure makes it possible to represent constructs with arbitrary branchin
 
 ---
 
-### 4. Constructing Nodes
+### Constructing Nodes
 
 Nodes are created dynamically as the parser encounters constructs in the source code. For each syntactic rule in the grammar:
 
