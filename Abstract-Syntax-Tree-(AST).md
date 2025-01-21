@@ -127,6 +127,8 @@ NodeTypeStrings[A_INTEGER_LITERAL] == "A_INTEGER_LITERAL"
 
 The construction of the AST is an essential part of the compilation process. It starts during the parsing phase, where the source code is analyzed according to the grammar rules of the language. The primary goal is to transform the linear sequence of tokens (produced during lexical analysis) into a hierarchical structure (the AST) that captures both the syntax and semantics of the program.
 
+---
+
 ### Initialization of the AST
 
 When the parsing process begins, the AST is initially empty. Think of it as a blank canvas waiting for nodes to be added. Each node represents a syntactic construct, and together they form a tree that reflects the nested, hierarchical structure of the source code.
@@ -139,6 +141,8 @@ For example:
 
 At the start, the AST has no nodes because the parser has not yet encountered any constructs.
 
+---
+
 ### Child-Sibling Representation
 
 The AST uses the Left-Child Right-Sibling (LCRS) representation, which simplifies the structure by allowing each node to have at most two pointers:
@@ -147,6 +151,8 @@ The AST uses the Left-Child Right-Sibling (LCRS) representation, which simplifie
 2. A pointer to its next sibling (representing adjacent constructs).
 
 This structure makes it possible to represent constructs with arbitrary branching (e.g., a function with many parameters) while maintaining a simple and efficient memory layout.
+
+---
 
 ### 4. Constructing Nodes
 
@@ -202,6 +208,8 @@ This rule:
 1. Starts the variable declaration process.
 2. Creates an `A_VARIABLE_DECLARATION` node with the identifier and type indices.
 3. Links the node appropriately in the AST.
+
+---
 
 ### Building the Tree Structure
 
