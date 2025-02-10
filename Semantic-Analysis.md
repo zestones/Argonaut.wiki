@@ -66,9 +66,9 @@ These components ensure that the program follows all semantic rules defined by t
 
 ### Detailed Semantic Checks
 
-#### Variable Declaration and Usage
+#### Variable Validation
 
-The compiler checks that all variables are declared before they are used. This involves looking up the variable in the **Symbol Table** to ensure it exists and is within the correct scope.
+The compiler checks that all variables are declared before they are used. This involves looking up the variable in the **Declaration Table** to ensure it exists and is within the correct scope. An error is raised, if the variable is not found.
 
 ```c
 void check_variable_definition(int index_lexeme_lexicographic) {
@@ -80,157 +80,194 @@ void check_variable_definition(int index_lexeme_lexicographic) {
 }
 ```
 
-This function checks if a variable is defined by looking it up in the **Symbol Table**. If the variable is not found, an error is raised.
-
-#### Type Compatibility
-
-Type compatibility is a fundamental aspect of semantic analysis. The compiler ensures that the types of expressions and variables match the expected types in operations and assignments.
-
-```c
-void check_variable_assignment(int index_lexeme_lexicographic, Node *expression) {
-    int variable_type = get_declaration_description(get_var_param_declaration_index(index_lexeme_lexicographic));
-    int expression_type = resolve_expression_type(expression);
-
-    if (variable_type != expression_type) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Type mismatch during assignment at %s.", get_formatted_location());
-        yerror(error);
-    }
-}
-```
-
-This function checks if the type of the expression being assigned to a variable matches the variable's type. If not, a type error is reported.
-
-#### Function and Procedure Calls
-
-The compiler verifies that functions and procedures are called with the correct number and type of arguments. It also checks that the return type of functions matches the expected type.
-
-```c
-void check_func_proc_argument_list(int index_lexeme_lexicographic, Node *argument_list) {
-    int index_declaration = get_func_proc_declaration_index(index_lexeme_lexicographic);
-    if (index_declaration == NULL_VALUE) return;
-
-    Nature nature = get_declaration_nature(index_declaration);
-    int parameter_count = resolve_func_proc_parameter_count(index_lexeme_lexicographic, nature);
-
-    validate_argument_count(argument_list, parameter_count);
-    validate_each_argument(argument_list, parameter_count, index_lexeme_lexicographic, nature);
-}
-```
-
-This function ensures that the arguments passed to a function or procedure match the expected parameters in number and type.
-
-#### Scope and Redefinition
-
-The compiler checks for redefinition errors, ensuring that identifiers are not redefined within the same scope. This prevents conflicts and ensures that each identifier has a unique meaning within its scope.
+Another check is performed to ensure that a variable is not redefined in the same scope. This is done by looking up the variable in the **Declaration Table** and checking if it is within the same scope. If it is, an error is also raised.
 
 ```c
 void check_variable_redefinition(int index_lexeme_lexicographic) {
     int index_lexeme_declaration = find_declaration_index_by_nature(index_lexeme_lexicographic, TYPE_VAR);
     if (index_lexeme_declaration != NULL_VALUE) {
         set_error_type(&error, SEMANTIC_ERROR);
-        set_error_message(&error, "Redefinition of variable '%s' at %s.", get_lexeme(index_lexeme_lexicographic), get_formatted_location());
-        yerror(error);
+        set_error_message(&error, 
+            "Redefinition of variable '%s' at %s.\n"
+            "  This variable has already been defined in the current scope.\n"
+            "  Consider renaming or modifying the existing definition.\n",
+            get_lexeme(index_lexeme_lexicographic),
+            get_formatted_location()
+        );
+        
+        int declaration_region = get_declaration_region(index_lexeme_declaration);
+        int current_region = get_current_region_id();
+
+        declaration_region == current_region ? yerror(error) : yywarn(error);
     }
 }
 ```
 
-This function checks if a variable is being redefined in the same scope and raises an error if a redefinition is detected.
+#### Type Validation
 
-#### Array and Struct Assignments
+Here the types we are talking about are the custom types defined in the Argonaut code, meaning that it is all the types that are defined by the user in the source code by using the keyword ``type``.
 
-The compiler also performs checks for array and struct assignments, ensuring that the types match and that the assignments are valid.
-
-```c
-void check_array_assignment(Node *array, Node *expression) {
-    int array_type = resolve_array_access_type(array);
-    int expression_type = resolve_expression_type(expression);
-
-    if (array_type != expression_type) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Type mismatch during array assignment at %s.", get_formatted_location());
-        yerror(error);
-    }
-}
-
-void check_struct_assignment(Node *structure, Node *expression) {
-    int struct_field_type = resolve_struct_field_access_type(structure);
-    int expression_type = resolve_expression_type(expression);
-
-    if (struct_field_type != expression_type) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Type mismatch during struct assignment at %s.", get_formatted_location());
-        yerror(error);
-    }
-}
+```js
+type matrix : array[0:5, 0:5] of int;
+type date : struct {
+    day : int;
+    month : int;
+    year : int;
+} fstruct;
 ```
 
-These functions ensure that array and struct assignments are type-compatible and valid.
-
-#### Conditional Expressions
-
-The compiler checks that conditional expressions evaluate to a boolean type.
-
-```c
-void check_condition(Node *condition) {
-    int condition_type = resolve_condition_type(condition);
-
-    if (condition_type != A_BOOLEAN_LITERAL) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Invalid condition at %s. Expected a boolean expression.", get_formatted_location());
-        yerror(error);
-    }
-}
-```
-
-This function ensures that conditional expressions are valid boolean expressions.
-
-### Advanced Semantic Checks
-
-#### Function Return Types
-
-The compiler ensures that the return type of a function matches the expected type.
-
-```c
-void check_func_prototype(int index_lexeme_lexicographic, Node *return_statement) {
-    int base_type = index_lexeme_lexicographic;
-    int expression_type = resolve_expression_type(return_statement->child);
-
-    if (base_type != expression_type) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Type mismatch for function return value at %s.", get_formatted_location());
-        yerror(error);
-    }
-}
-```
-
-This function checks that the return type of a function matches the type of the returned expression.
-
-#### Type Definitions and Redefinitions
-
-The compiler checks for undefined types and redefinition of types within the same scope.
+In this case, the type ``matrix`` is a custom type defined by the user. It is a two-dimensional array of integers. The type ``date`` is a structure with three fields: ``day``, ``month``, and ``year``. Both ``date`` and ``matrix`` are defined in the same scope.
+The compiler ensures that the types used in the program are properly defined.
 
 ```c
 void check_type_definition(int index_type_lexicographic) {
     if (get_arr_struct_declaration_index(index_type_lexicographic) == NULL_VALUE) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Undefined type at %s.", get_formatted_location());
-        yerror(error);
-    }
-}
-
-void check_type_redefinition(int index_lexeme_lexicographic, Nature nature) {
-    int index_lexeme_declaration = get_arr_struct_declaration_index(index_lexeme_lexicographic);
-
-    if (index_lexeme_declaration != NULL_VALUE && peek_region() == get_declaration_region(index_lexeme_declaration)) {
-        set_error_type(&error, TYPE_ERROR);
-        set_error_message(&error, "Redefinition of the %s at %s.", nature_to_string_short(nature), get_formatted_location());
-        yerror(error);
+        // RAISE ERROR
     }
 }
 ```
 
-These functions ensure that types are defined before use and that there are no redefinitions within the same scope.
+As for the variable definition, we also need to check if the type has been defined before or not :
+
+```c
+void check_type_redefinition(int index_lexeme_lexicographic, Nature nature) {
+    int index_lexeme_declaration = get_arr_struct_declaration_index(index_lexeme_lexicographic);
+    
+    if (index_lexeme_declaration != NULL_VALUE && peek_region() == get_declaration_region(index_lexeme_declaration)) {
+        // SET ERROR MESSAGE
+
+        int declaration_region = get_declaration_region(index_lexeme_declaration);
+        int current_region = get_current_region_id();
+
+        declaration_region == current_region ? yerror(error) : yywarn(error);
+    }
+}
+```
+
+#### Condition Validation
+
+To check the condition, we need to check if the condition is valid or not. For a condition to be valid, it must be of boolean type. Thanks to the ``type_system`` module, we can resolve the type of a boolean expression by calling the ``resolve_condition_type()`` function with the ast node of the condition as an argument.
+
+```c
+void check_condition(Node *condition) {
+    // Step 1: Resolve the type of the condition
+    int condition_type = resolve_condition_type(condition);
+
+    // Step 2: Check if the condition is a valid boolean expression
+    if (condition_type != A_BOOLEAN_LITERAL) {
+        set_error_type(&error, TYPE_ERROR);
+        set_error_message(&error, 
+            "Invalid condition at %s.\n"
+            "  Expected a boolean expression, but received '%s'.\n"
+            "  Ensure the expression evaluates to a boolean value.\n",
+            get_formatted_location(),
+            (condition_type == NULL_VALUE) ? "UNKNOWN" : get_lexeme(condition_type)
+        );
+        yerror(error);
+        return;
+    }
+}
+```
+
+If the condition is not a boolean expression, an error is raised.
+
+#### Assignment Validation
+
+There is three cases for the assignment:
+
+- **Variable Assignment**: The assignment involves a variable and a value.
+- **Array Assignment**: The assignment involves an array and a value.
+- **Struct Assignment**: The assignment involves a structure and a value.
+
+In each case, the assignment involves a variable and a value that can be an expression involving a function call, a literal, a variable, or arithmetic expression ect..
+
+So for each identified case, we need to:
+
+1. resolve the type of the variable,
+2. resolve the type of the right-hand side of the assignment,
+3. check if the types are compatible.
+
+Here is the code for the variable assignment:
+
+```c
+void check_variable_assignment(int index_lexeme_lexicographic, Node *expression) {
+    // Step 1: Retrieve the declaration index and type of the variable
+    int index_lexeme_declaration = get_var_param_declaration_index(index_lexeme_lexicographic);
+    int variable_type = get_declaration_description(index_lexeme_declaration);
+    int variable_type_lexeme_index = get_declaration_lexicographic_index(variable_type);
+
+    // Step 2: Resolve the type of the expression
+    int expression_type = resolve_expression_type(expression);
+
+    // Step 3: Check type compatibility
+    if (variable_type != expression_type) {
+        // RAISE ERROR
+        return;
+    }
+}
+```
+
+This is the easiest case as a variable type can easily be inferred from the **declaration table**.
+For the array assignment, we need to find the type of the array, however an array can be defined with a custom type, for example :
+
+```js
+type date : struct {
+    day : int;
+    month : int;
+    year : int;
+} fstruct;
+
+type dates : array[0, 10] of date;
+```
+
+In this case, we need to resolve the type of the array, which is `date`, and then resolve the type the field that is being assigned to :
+
+```js
+var list_of_dates : dates;
+list_of_dates[0].year  := 2023;
+```
+
+The type of the array is `date`, and the type of the field `year` is `int`. A similar complexity can be found for resolving a structure field type. So both validation are similar :
+
+```c
+void check_array_assignment(Node *array, Node *expression) {
+    // Step 1: Resolve the type of the array
+    int array_type = resolve_array_access_type(array);
+
+    // Step 2: Resolve the type of the expression
+    int expression_type = resolve_expression_type(expression);
+
+    // Step 3: Check type compatibility
+    if (array_type != expression_type) {
+        // RAISE ERROR
+        yerror(error);
+        return;
+    }
+}
+```
+
+The resolution of the types of the array, the expression, and the type of the structure field is done in the ``type_inference`` module.
+
+```c
+void check_struct_assignment(Node *structure, Node *expression) {
+    // Step 1: Resolve the type of the structure field access
+    int struct_field_type = resolve_struct_field_access_type(structure);
+
+    // Step 2: Resolve the type of the expression
+    int expression_type = resolve_expression_type(expression);
+
+    // Step 3: Check type compatibility
+    if (struct_field_type != expression_type) {
+        // RAISE ERROR
+        yerror(error);
+        return;
+    }
+}
+```
+
+### More Validations
+
+Many more validations are done during the semantic phase, all the code relating to semantic analysis is in the ``semantic_analysis`` module and Argonaut code examples on semantic error are in the ``example/compilation/errors/semantic/`` directory.
 
 ## Example: Semantic Analysis in Action
 
