@@ -2,6 +2,8 @@
 
 Semantic analysis is a pivotal phase in the compiler's process, focusing on verifying the meaning of the program and ensuring that it adheres to the language's rules and constraints. This stage follows lexical and syntax analysis and precedes the generation of the intermediate representation. It involves checking for semantic errors that cannot be detected during earlier phases, such as type compatibility, variable scoping, and function signatures.
 
+[toc]
+
 ## Overview
 
 Semantic analysis ensures that the program is semantically correct and that all entities (variables, functions, types) are used appropriately. It relies heavily on the Symbol Table and the AST (Abstract Syntax Tree).
@@ -13,8 +15,6 @@ Semantic analysis ensures that the program is semantically correct and that all 
 
 To ensure type validity for the Argonaut code, we need to introduce another module called ``type inference``, which helps determine the types of various elements during the semantic analysis phase. For example, when checking the assignment of a value to a variable, we need to determine both the type of the value and the type of the variable it is assigned to. This will be facilitated by the ``type inference`` module, which provides functions to retrieve the types of these elements efficiently.
 
-### Key Components
-
 So the main components our semantic analysis relies on is :
 
 - The `symbol_table`: module that store all the information relative to the symbols found in the source file,
@@ -22,15 +22,14 @@ So the main components our semantic analysis relies on is :
 - The `ast`: that store the overall structure of the programm,
 - The `type_system`: module that contain the ``type_inference`` module that provide helpful functions to resolve the type of a variable, returned type of a function, expression, type of the field of a structure ect...
 
-### Type Inference
+## Type Inference
 
-The type inference module consists of five ``.c`` files:
+The type inference module consists of five submodules: 
 
-- `array_resolution.c`  
-- `condition_resolution.c`  
-- `expression_resolution.c`  
-- `func_proc_resolution.c`  
-- `structure_resolution.c`
+<figure>
+    <img src="./diagrams/type-inference.jpg" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
+    <figcaption>Figure 2: Type Inference Components</figcaption>
+</figure>
 
 Additionally, there is a header file, `type_inference.h`, that contains the function declarations.
 
@@ -54,13 +53,13 @@ This function returns the type of the value returned by a function call. A proce
 
 Check the `src/type_system/type_inference.h` file for more details on each defined function used for type resolution.
 
-### Semantic Analysis Components
+## Semantic Analysis Components
 
 The semantic analysis is performed by the `semantic_analysis` module, which consists of several submodules, each responsible for performing a specific semantic check.
 
 <figure>
     <img src="./diagrams/semantic-analysis.jpg" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
-    <figcaption>Figure 2: Components of the Semantic Analysis in the Argonaut Compiler</figcaption>
+    <figcaption>Figure 3: Semantic Analysis Components</figcaption>
 </figure>
 
 These components ensure that the program follows all semantic rules defined by the Argonaut language, guaranteeing that constructs such as type checking, scope validation, and function calls are correctly handled.
@@ -233,7 +232,7 @@ void check_type_redefinition(int index_lexeme_lexicographic, Nature nature) {
 
 These functions ensure that types are defined before use and that there are no redefinitions within the same scope.
 
-### Example: Semantic Analysis in Action
+## Example: Semantic Analysis in Action
 
 Consider the following code snippet:
 
