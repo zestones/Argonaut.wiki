@@ -2,6 +2,11 @@
 
 The **Symbol Tables** are essential data structures used in the Argonaut compiler to store information about identifiers, such as variables, functions, and types, encountered during the compilation process. These tables facilitate efficient lookup, insertion, and management of symbols, ensuring correct scoping and type checking in the compiler.
 
+<figure>
+    <img src="./diagrams/symbol-table.jpg" alt="Symbol Table Components" style="width: 100%; height: auto;">
+    <figcaption>Figure 1: Components of the Symbol Tables in the Argonaut Compiler</figcaption>
+</figure>
+
 ## Lexeme Table
 
 The **Lexeme Table** is a fundamental data structure used in the lexical analysis phase of the Argonaut compiler. It is responsible for storing all the lexemes (identifiers, strings, etc.) that are found in the source code. The structure of the lexeme table ensures efficient lexeme insertion, retrieval, and collision handling.
