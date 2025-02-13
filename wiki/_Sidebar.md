@@ -3,8 +3,8 @@
 ## 🏠 Introduction
 
 - [Home](https://github.com/zestones/Argonaut/wiki)
-- [The Argonaut Compiler](https://github.com/zestones/Argonaut/wiki/The-Argonaut-Compiler)
-- [The Argonaut Virtual Machine](https://github.com/zestones/Argonaut/wiki/The-Argonaut-Virtual-Machine)
+- [The Argonaut Compiler](01-the-argonaut-compiler)
+- [The Argonaut Virtual Machine](01-the-argonaut-virtual-machine)
 
 ## 🛠️ Compiler Components
 
