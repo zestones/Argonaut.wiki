@@ -190,14 +190,4 @@ int resolve_func_proc_return_type(Node *function_call) {
 This function retrieves the return type of a function or a procedure by using the *Declaration Table* and the *Representation Table*. For the functions the *Description* column of the *Declaration Table* stores the index of the *Representation Table* that contains the return type of the function.
 
 > [!NOTE]\
-> For more details on how the semantic analysis is performed, refer to the [Semantic Analysis](https://github.com/El-Khey/compilateur/wiki/Semantic-Analysis) documentation.
-
-### Code Generation
-
-The final stage of the compilation process is code generation, where the compiler translates the abstract syntax tree (AST) into an intermediate representation that can be executed on the Argonaut Virtual Machine. This intermediate representation is a low-level representation of the program that closely resembles the machine code of the target platform.
-
-```mermaid
-graph LR
-    A[Intermediate Representation] --> B[Code Generation]
-    B --> C[Executable Code]
-```
+> For more details on how the semantic analysis is performed, refer to the [Semantic Analysis](https://github.com/zestones/argonaut/wiki/Semantic-Analysis) documentation.

@@ -4,7 +4,7 @@ Welcome to the documentation for the Argonaut Compiler and Virtual Machine. This
 
 ## What is Argonaut?
 
-Argonaut is a procedural programming language designed for efficient block-structured programming. It supports complex data structures such as arrays and structures and allows the declaration of types, variables, functions, and procedures. The language is compiled into an intermediate form and executed on a virtual machine, which is the heart of the Argonaut runtime system.
+Argonaut is a procedural programming language designed for efficient block-structured programming. It supports data structures such as arrays and structures and allows the declaration of types, variables, functions, and procedures. The language is compiled into an intermediate form and executed on a virtual machine, which is the heart of the Argonaut runtime system.
 
 ## Key Features
 
