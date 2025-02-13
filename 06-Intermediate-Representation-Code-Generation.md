@@ -1,4 +1,4 @@
-# Intermediate Code Generation in the Argonaut Compiler
+# Intermediate Representation in Argonaut Compiler
 
 ## Introduction
 
