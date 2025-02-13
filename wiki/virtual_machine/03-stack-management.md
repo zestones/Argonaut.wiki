@@ -217,5 +217,5 @@ The stack management system is responsible for handling function calls and manag
 
 ## Continue Reading
 
-- [Static and Dynamic Links](04-static-and-dynamic-link.md)
-- [Address Computation and Memory Allocation](06-adress-computation-and-memory-allocation.md)
+- [Static and Dynamic Links](04-static-and-dynamic-link)
+- [Address Computation and Memory Allocation](06-adress-computation-and-memory-allocation)

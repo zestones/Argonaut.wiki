@@ -6,9 +6,9 @@ The **Argonaut Virtual Machine (VM)** is designed to execute programs written in
 
 This document provides an overview of the VM's architecture, detailing its main components, their responsibilities, and how they interact to facilitate program execution. For deeper insights into specific areas, refer to the associated documentation:
 
-- [Stack Management](03-stack-management.md)
-- [Static and Dynamic Links](04-static-and-dynamic-link.md)
-- [Address Computation and Memory Allocation](06-adress-computation-and-memory-allocation.md)
+- [Stack Management](03-stack-management)
+- [Static and Dynamic Links](04-static-and-dynamic-link)
+- [Address Computation and Memory Allocation](06-adress-computation-and-memory-allocation)
 
 ## Architecture Overview
 
