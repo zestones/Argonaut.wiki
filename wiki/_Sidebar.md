@@ -8,20 +8,20 @@
 
 ## 🛠️ Compiler Components
 
-- [Symbol Tables](./compiler/02-symbol-tables.md)
-- [Abstract Syntax Tree (AST)](./compiler/03-abstract-syntax-tree.md)
-- [Semantic Analysis](./compiler/04-semantic-analysis.md)
-- [Intermediate Representation](./compiler/06-intermediate-code-generation.md)
+- [Symbol Tables](02-symbol-tables.md)
+- [Abstract Syntax Tree (AST)](03-abstract-syntax-tree.md)
+- [Semantic Analysis](04-semantic-analysis.md)
+- [Intermediate Representation](06-intermediate-code-generation.md)
 
 ## 🛠️ Virtual Machine Components
 
-- [VM Architecture and Components](./virtual_machine/02-vm-architecture-and-components.md)
-- [Stack Management](./virtual_machine/03-stack-management.md)
-- [Static and Dynamic Link](./virtual_machine/04-static-and-dynamic-link.md)
-- [Function Call Mechanism](./virtual_machine/05-function-call-mechanism.md)
-- [Adress Computation and Memory Allocation](./virtual_machine/06-adress-computation-and-memory-allocation.md)
+- [VM Architecture and Components](02-vm-architecture-and-components.md)
+- [Stack Management](03-stack-management.md)
+- [Static and Dynamic Link](04-static-and-dynamic-link.md)
+- [Function Call Mechanism](05-function-call-mechanism.md)
+- [Adress Computation and Memory Allocation](06-adress-computation-and-memory-allocation.md)
 
 ## 📖 Additional Resources
 
-- [Error Handling](./compiler/05-error-handling.md)
+- [Error Handling](05-error-handling.md)
 _(Add more pages as needed here)_
