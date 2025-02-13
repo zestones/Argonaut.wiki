@@ -24,4 +24,4 @@
 ## 📖 Additional Resources
 
 - [Error Handling](05-error-handling)
-_(Add more pages as needed here)_
+- _(Add more pages as needed here)_
