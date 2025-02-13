@@ -24,4 +24,5 @@
 ## 📖 Additional Resources
 
 - [Error Handling](05-error-handling)
+- [Argonaut Language Guide](argonaut-language-guide)
 - _(Add more pages as needed here)_
