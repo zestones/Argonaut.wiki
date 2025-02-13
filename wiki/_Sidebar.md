@@ -8,17 +8,20 @@
 
 ## 🛠️ Compiler Components
 
-- [Symbol Tables](https://github.com/zestones/Argonaut/wiki/Symbol-Tables)
-- [Abstract Syntax Tree (AST)](https://github.com/zestones/Argonaut/wiki/Abstract-Syntax-Tree-(AST)-in-the-Argonaut-Compiler)
-- [Semantic Analysis](https://github.com/zestones/Argonaut/wiki/Semantic-Analysis)
-- [Intermediate Code Generation](https://github.com/zestones/Argonaut/wiki/Intermediate-Code-Generation)
+- [Symbol Tables](./compiler/02-symbol-tables.md)
+- [Abstract Syntax Tree (AST)](./compiler/03-abstract-syntax-tree.md)
+- [Semantic Analysis](./compiler/04-semantic-analysis.md)
+- [Intermediate Representation](./compiler/06-intermediate-code-generation.md)
 
 ## 🛠️ Virtual Machine Components
 
-- [Interpreter](https://github.com/zestones/Argonaut/wiki/Interpreter)
-- [Stack](https://github.com/zestones/Argonaut/wiki/Stack)
+- [VM Architecture and Components](./virtual_machine/02-vm-architecture-and-components.md)
+- [Stack Management](./virtual_machine/03-stack-management.md)
+- [Static and Dynamic Link](./virtual_machine/04-static-and-dynamic-link.md)
+- [Function Call Mechanism](./virtual_machine/05-function-call-mechanism.md)
+- [Adress Computation and Memory Allocation](./virtual_machine/06-adress-computation-and-memory-allocation.md)
 
 ## 📖 Additional Resources
 
-- [Error Handling](https://github.com/zestones/Argonaut/wiki/Error-Handling)
+- [Error Handling](./compiler/05-error-handling.md)
 _(Add more pages as needed here)_
