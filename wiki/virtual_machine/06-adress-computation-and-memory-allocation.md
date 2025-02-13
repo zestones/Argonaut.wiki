@@ -90,7 +90,7 @@ int get_struct_field_count(int struct_declaration) {
 To correctly access or modify a variable, array element, or structure field, the VM needs to compute the exact memory address where the data is stored. This address is determined based on the indices provided during access and the dimensional information from the declaration table.
 
 > [!IMPORTANT]
-> if the formulas are broken checkout the pdf : [address-computation.pdf](https://github.com/user-attachments/files/18789163/address-computation.pdf)
+> if the formulas below are broken checkout the pdf : [address-computation.pdf](https://github.com/user-attachments/files/18789163/address-computation.pdf)
 
 ### Mathematical Formulas for Address Computation
 
