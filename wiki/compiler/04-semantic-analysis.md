@@ -43,7 +43,7 @@ Semantic analysis in the Argonaut compiler serves to ensure that the program is 
 - **Variable usage**: Variables are declared before use and not redeclared in the same scope.
 
 <figure>
-    <img src="./diagrams/overview-semantic-analysis.png" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
+    <img src="https://github.com/user-attachments/assets/5a5dcbcf-5776-43ba-84c8-f44d034b1f23" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
     <figcaption>Figure 1: Semantic Analysis in the Compiler Pipeline</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ The `type_inference` module plays a crucial role in resolving the types of vario
 - Structure fields
 
 <figure>
-    <img src="../_diagrams/type-inference.jpg" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
+    <img src="https://github.com/user-attachments/assets/0b8ea070-7279-4875-83ec-de26eaaa46a5" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
     <figcaption>Figure 2: Type Inference Components</figcaption>
 </figure>
 
@@ -130,7 +130,7 @@ These functions are essential for ensuring type correctness throughout the seman
 Semantic analysis involves several processes to validate the program's correctness. Key semantic checks include variable validation, type validation, condition validation, assignment validation, etc.
 
 <figure>
-    <img src="../_diagrams/semantic-analysis.jpg" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
+    <img src="https://github.com/user-attachments/assets/d8e38500-441b-4356-b46d-fefd208b8372" alt="Semantic Analysis Components" style="width: 100%; height: auto;">
     <figcaption>Figure 3: Semantic Analysis Components</figcaption>
 </figure>
 
