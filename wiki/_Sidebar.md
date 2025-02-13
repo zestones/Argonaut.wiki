@@ -19,7 +19,7 @@
 - [Stack Management](03-stack-management)
 - [Static and Dynamic Link](04-static-and-dynamic-link)
 - [Function Call Mechanism](05-function-call-mechanism)
-- [Adress Computation and Memory Allocation](06-adress-computation-and-memory-allocation)
+- [Address Computation and Memory Allocation](06-adress-computation-and-memory-allocation)
 
 ## 📖 Additional Resources
 
